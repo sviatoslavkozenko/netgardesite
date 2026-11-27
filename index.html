@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>NetGarde UG — Home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{
   color-scheme: light only;
@@ -249,6 +251,31 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
   animation:loaderIn .65s cubic-bezier(.2,.9,.25,1.1) forwards .1s;}
 @keyframes loaderIn{to{opacity:1;transform:translateY(0) scale(1);}}
 body.loading{overflow:hidden;}
+
+/* ===== mobile menu (burger) ===== */
+.menu-btn{display:none;width:42px;height:36px;margin-left:10px;padding:0;background:transparent;border:1px solid var(--line);cursor:pointer;color:var(--text);flex-shrink:0;}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .2s;}
+header.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+header.open .menu-btn span:nth-child(2){opacity:0;}
+header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+@media(max-width:860px){
+  .menu-btn{display:block;}
+  .lang-switch{margin-left:auto;}
+  header.open nav{display:block;position:absolute;top:100%;left:0;right:0;background:#f2f5fb;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -22px rgba(19,26,43,.35);padding:6px 24px 14px;z-index:-1;}
+  header.open nav ul{flex-direction:column;gap:0;}
+  header.open nav>ul>li>a{padding:15px 6px;border-bottom:1px solid var(--line);}
+  header.open nav>ul>li:last-child>a{border-bottom:0;}
+}
+/* ===== no-cookies notice ===== */
+.nt{position:fixed;left:18px;bottom:18px;z-index:9000;max-width:350px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 40px -18px rgba(19,26,43,.35);padding:16px 40px 16px 18px;font-family:var(--font-b);font-size:12.5px;line-height:1.6;color:var(--text);}
+.nt p{margin:0;}
+.nt a{color:var(--blue);margin-left:2px;}
+.nt-x{position:absolute;top:6px;right:6px;width:28px;height:28px;background:transparent;border:0;cursor:pointer;font-size:18px;line-height:1;color:var(--muted);}
+.nt-x:hover{color:var(--text);}
+html[lang="de"] .nt-en{display:none;}
+html:not([lang="de"]) .nt-de{display:none;}
+.nt[hidden]{display:none;}
+@media(max-width:600px){.nt{left:12px;right:12px;bottom:12px;max-width:none;}}
 </style>
 </head>
 <body>
@@ -267,6 +294,7 @@ body.loading{overflow:hidden;}
       <button data-lang="en" type="button">EN</button>
       <button data-lang="de" type="button">DE</button>
     </div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -280,7 +308,7 @@ body.loading{overflow:hidden;}
       <span class="line"><span>Holds The Line</span></span>
     </h1>
     <div class="hero-sub">
-      <p>NetGarde builds resilient mesh networks, ISR integration, and RF planning tools for teams operating where infrastructure doesn't reach.</p>
+      <p>NetGarde develops and integrates resilient mesh networks, ISR solutions and RF planning tools in the EU – for teams operating where infrastructure doesn't reach.</p>
       <div class="hero-cta">
         <a href="#systems" class="btn solid">Our Systems</a>
         <a href="contact.html" class="btn ghost">Talk To Us</a>
@@ -293,14 +321,14 @@ body.loading{overflow:hidden;}
   <div class="container sec-head reveal">
     <div class="eyebrow">Our Systems</div>
     <h2>Unyielding Connectivity, Every Domain</h2>
-    <p>NetGarde delivers sovereign-grade SDR Mesh and MANET communication systems engineered for the most demanding multi-domain operations.</p>
+    <p>NetGarde delivers SDR mesh and MANET communication systems – developed, integrated and qualified in the EU for demanding multi-domain operations.</p>
   </div>
   <div class="container card-grid">
     <div class="tcard tilt reveal" data-base-y="9">
       <span class="tnum">01</span>
       <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 11l10-4M7 13l10 4"/></svg>
       <h4>Mesh / MANET</h4>
-      <p>Sovereign-grade SDR Mesh and MANET links for UAVs, UGVs, and C-UAV platforms — built to hold a stable signal through heavy interference and active jamming.</p>
+      <p>EU-developed SDR mesh and MANET links for UAVs, UGVs and C-UAV platforms – designed to keep a stable link in dense RF environments with heavy interference.</p>
       <div class="tbar"></div>
     </div>
     <div class="tcard tilt reveal" data-base-y="0">
@@ -325,7 +353,7 @@ body.loading{overflow:hidden;}
   <div class="imgband-overlay"></div>
   <div class="container imgband-copy reveal">
     <div class="eyebrow" style="color:#8fb0ee;">ISR / TACTIX</div>
-    <p>Precision ISR: Architecting Operational Dominance.</p>
+    <p>Precision ISR: ONE PICTURE FROM EVERY SENSOR.</p>
   </div>
 </section>
 
@@ -340,8 +368,8 @@ body.loading{overflow:hidden;}
     </div>
     <div class="split-copy reveal">
       <div class="eyebrow">About NetGarde</div>
-      <h2>Engineered By Operators, For Operators</h2>
-      <p>Founded in 2008 under Wolf Engineering, NetGarde grew from a specialist collective of military engineers and defense veterans into a full-stack developer of mission-critical communications hardware and software.</p>
+      <h2>ENGINEERS WITH FIELD EXPERIENCE, FOR THE FIELD</h2>
+      <p>Founded in 2008 as Wolf Engineering, NetGarde has grown from a team of engineers and former service members into a developer and integrator of mission-critical communication systems – hardware and software, developed in the EU.</p>
       <ul class="split-list">
         <li><span>01</span><span>Resilient Link Architecture</span></li>
         <li><span>02</span><span>Multi-Platform Integration</span></li>
@@ -355,7 +383,7 @@ body.loading{overflow:hidden;}
 
 <footer>
   <span>© <span id="copyYear">2026</span> NetGarde UG. All rights reserved.</span>
-  <span><a href="privacy.html" style="color:var(--muted);">Privacy Policy</a></span>
+  <span><a href="impressum.html" style="color:var(--muted);">Legal Notice</a><a href="privacy.html" style="color:var(--muted);margin-left:22px;">Privacy Policy</a></span>
 </footer>
 
 <script>
@@ -503,30 +531,32 @@ const translations = {
   "Mesh / MANET":"Mesh / MANET","ISR / TACTIX":"ISR / TACTIX","RF Suite":"RF-Suite",
   "Mission-Critical Connectivity":"Missionskritische Konnektivität",
   "Signal That":"Verbindung, Die","Holds The Line":"Nie Abreißt",
-  "NetGarde builds resilient mesh networks, ISR integration, and RF planning tools for teams operating where infrastructure doesn't reach":
-    "NetGarde entwickelt robuste Mesh-Netzwerke, ISR-Integration und RF-Planungstools für Teams, die dort operieren, wo keine Infrastruktur vorhanden ist",
+  "NetGarde develops and integrates resilient mesh networks, ISR solutions and RF planning tools in the EU – for teams operating where infrastructure doesn't reach":
+    "NetGarde entwickelt und integriert in der EU robuste Mesh-Netzwerke, ISR-Lösungen und RF-Planungswerkzeuge – für Teams, die dort arbeiten, wo keine Infrastruktur vorhanden ist",
   "Our Systems":"Unsere Systeme","Talk To Us":"Kontakt Aufnehmen",
-  "Unyielding Connectivity, Every Domain":"Unerschütterliche Verbindung, Jede Domäne",
-  "NetGarde delivers sovereign-grade SDR Mesh and MANET communication systems engineered for the most demanding multi-domain operations":
-    "NetGarde liefert souveräne SDR-Mesh- und MANET-Kommunikationssysteme für die anspruchsvollsten Multi-Domain-Einsätze",
-  "Sovereign-grade SDR Mesh and MANET links for UAVs, UGVs, and C-UAV platforms — built to hold a stable signal through heavy interference and active jamming":
-    "Souveräne SDR-Mesh- und MANET-Verbindungen für UAVs, UGVs und C-UAV-Plattformen — entwickelt, um auch bei starker Störung und aktivem Jamming ein stabiles Signal zu halten",
+  "Unyielding Connectivity, Every Domain":"Robuste Verbindung, Jede Domäne",
+  "NetGarde delivers SDR mesh and MANET communication systems – developed, integrated and qualified in the EU for demanding multi-domain operations":
+    "NetGarde liefert SDR-Mesh- und MANET-Kommunikationssysteme – in der EU entwickelt, integriert und qualifiziert für anspruchsvolle Multi-Domain-Einsätze",
+  "EU-developed SDR mesh and MANET links for UAVs, UGVs and C-UAV platforms – designed to keep a stable link in dense RF environments with heavy interference":
+    "In der EU entwickelte SDR-Mesh- und MANET-Verbindungen für UAVs, UGVs und C-UAV-Plattformen – ausgelegt für eine stabile Verbindung in dichten, stark gestörten Funkumgebungen",
   "Platform-agnostic ISR architecture that fuses optical, thermal, and spectrum data into one high-fidelity, multi-domain operational picture":
     "Plattformunabhängige ISR-Architektur, die optische, thermische und Spektrumdaten zu einem hochpräzisen, domänenübergreifenden Lagebild verschmilzt",
   "Link-budget planning and spectrum tools that model coverage and frequency agility before you deploy":
     "Link-Budget-Planung und Spektrumtools, die Abdeckung und Frequenzagilität vor dem Einsatz simulieren",
   "ISR / TACTIX":"ISR / TACTIX",
-  "Precision ISR: Architecting Operational Dominance":"Präzisions-ISR: Architektur Operativer Dominanz",
+  "Precision ISR: ONE PICTURE FROM EVERY SENSOR":
+    "Präzisions-ISR: EIN LAGEBILD AUS ALLEN SENSOREN",
   "CONNECTED. WHEREVER YOU OPERATE":"VERBUNDEN. AN JEDEM EINSATZORT",
-  "About NetGarde":"Über NetGarde","Engineered By Operators, For Operators":"Entwickelt Von Einsatzkräften, Für Einsatzkräfte",
-  "Founded in 2008 under Wolf Engineering, NetGarde grew from a specialist collective of military engineers and defense veterans into a full-stack developer of mission-critical communications hardware and software":
-    "Gegründet 2008 unter Wolf Engineering, entwickelte sich NetGarde von einem Kollektiv militärischer Ingenieure und Verteidigungsveteranen zu einem Full-Stack-Entwickler missionskritischer Kommunikationshard- und -software",
+  "About NetGarde":"Über NetGarde","ENGINEERS WITH FIELD EXPERIENCE, FOR THE FIELD":
+    "VON INGENIEUREN MIT EINSATZERFAHRUNG, FÜR DEN EINSATZ",
+  "Founded in 2008 as Wolf Engineering, NetGarde has grown from a team of engineers and former service members into a developer and integrator of mission-critical communication systems – hardware and software, developed in the EU":
+    "2008 als Wolf Engineering gegründet, hat sich NetGarde von einem Team aus Ingenieuren und ehemaligen Angehörigen der Streitkräfte zu einem Entwickler und Integrator missionskritischer Kommunikationssysteme entwickelt – Hard- und Software, entwickelt in der EU",
   "Resilient Link Architecture":"Robuste Link-Architektur",
   "Multi-Platform Integration":"Multi-Plattform-Integration",
   "Electronic Resilience":"Elektronische Resilienz",
   "Turnkey Tactical Ecosystem":"Schlüsselfertiges Taktisches Ökosystem",
   "All rights reserved":"Alle Rechte vorbehalten",
-  "Privacy Policy":"Datenschutzerklärung",
+  "Privacy Policy":"Datenschutzerklärung","Legal Notice":"Impressum",
   "Sent":"Gesendet","Mon":"Mo","Fri":"Fr"
 };
 const reverseTranslations = Object.fromEntries(Object.entries(translations).map(([k,v])=>[v,k]));
@@ -571,6 +601,24 @@ window.addEventListener('load', ()=>{
   }, 800);
 });
 
+</script>
+<div class="nt" id="cookieNote" role="note" hidden>
+  <button class="nt-x" type="button" aria-label="Close">×</button>
+  <p class="nt-en">This website does not set cookies and does not use analytics or tracking tools. Your language choice is stored only in your browser. <a href="privacy.html">Privacy Policy</a></p>
+  <p class="nt-de">Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Ihre Sprachwahl wird nur in Ihrem Browser gespeichert. <a href="privacy.html">Datenschutzerklärung</a></p>
+</div>
+<script>
+(function(){
+  var h=document.getElementById("siteHeader"),b=document.querySelector(".menu-btn");
+  if(h&&b){
+    b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
+    document.addEventListener("click",function(e){if(h.classList.contains("open")&&!h.contains(e.target)){h.classList.remove("open");b.setAttribute("aria-expanded","false");}});
+  }
+  var n=document.getElementById("cookieNote"),x=n&&n.querySelector(".nt-x"),seen=false;
+  try{seen=localStorage.getItem("notice-ok")==="1";}catch(e){}
+  if(n&&!seen){n.hidden=false;}
+  if(x){x.addEventListener("click",function(){n.hidden=true;try{localStorage.setItem("notice-ok","1");}catch(e){}});}
+})();
 </script>
 </body>
 </html>

@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>NetGarde UG — About</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{
   color-scheme: light only;
@@ -117,6 +119,31 @@ nav>ul>li>a:hover::after, nav>ul>li.active>a::after{width:100%;}
 .cta-band .btn:hover{border-color:var(--blue2);}
 
 footer{padding:30px;display:flex;justify-content:space-between;font-family:var(--font-m);font-size:11px;color:var(--muted);letter-spacing:.06em;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px;}
+
+/* ===== mobile menu (burger) ===== */
+.menu-btn{display:none;width:42px;height:36px;margin-left:10px;padding:0;background:transparent;border:1px solid var(--line);cursor:pointer;color:var(--text);flex-shrink:0;}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .2s;}
+header.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+header.open .menu-btn span:nth-child(2){opacity:0;}
+header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+@media(max-width:860px){
+  .menu-btn{display:block;}
+  .lang-switch{margin-left:auto;}
+  header.open nav{display:block;position:absolute;top:100%;left:0;right:0;background:#f2f5fb;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -22px rgba(19,26,43,.35);padding:6px 24px 14px;z-index:-1;}
+  header.open nav ul{flex-direction:column;gap:0;}
+  header.open nav>ul>li>a{padding:15px 6px;border-bottom:1px solid var(--line);}
+  header.open nav>ul>li:last-child>a{border-bottom:0;}
+}
+/* ===== no-cookies notice ===== */
+.nt{position:fixed;left:18px;bottom:18px;z-index:9000;max-width:350px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 40px -18px rgba(19,26,43,.35);padding:16px 40px 16px 18px;font-family:var(--font-b);font-size:12.5px;line-height:1.6;color:var(--text);}
+.nt p{margin:0;}
+.nt a{color:var(--blue);margin-left:2px;}
+.nt-x{position:absolute;top:6px;right:6px;width:28px;height:28px;background:transparent;border:0;cursor:pointer;font-size:18px;line-height:1;color:var(--muted);}
+.nt-x:hover{color:var(--text);}
+html[lang="de"] .nt-en{display:none;}
+html:not([lang="de"]) .nt-de{display:none;}
+.nt[hidden]{display:none;}
+@media(max-width:600px){.nt{left:12px;right:12px;bottom:12px;max-width:none;}}
 </style>
 </head>
 <body>
@@ -134,6 +161,7 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
       <button data-lang="en" type="button">EN</button>
       <button data-lang="de" type="button">DE</button>
     </div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -142,8 +170,8 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
   <div class="blob blob2"></div>
   <div class="container">
     <div class="eyebrow">About NetGarde</div>
-    <h1>Engineered By Operators,<br>For Operators</h1>
-    <p>A specialist collective of military engineers and defense veterans, building the communications backbone modern operations depend on.</p>
+    <h1>ENGINEERS WITH FIELD EXPERIENCE,<br>FOR THE FIELD</h1>
+    <p>Engineers and former service members developing, in the EU, the communication backbone modern operations depend on.</p>
   </div>
 </section>
 
@@ -154,11 +182,12 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
     </div>
     <div class="split-copy reveal">
       <div class="eyebrow">Our Story</div>
-      <h2 id="yearsH2">18 Years In The Making</h2>
+      <h2 >SINCE 2008</h2>
       <p>The foundations of NetGarde were laid in 2008 under the banner of Wolf Engineering.</p>
-      <p>Founded by Eugen Wolf, the firm was conceived as a high-tier engineering collective, consolidating a rare talent pool of military engineers, career defense specialists, and veterans from specialized state services.</p>
+      <p>Founded by Eugen Wolf, the firm brought together engineers and defense specialists with hands-on operational experience.</p>
       <p>Our team was formed with a singular objective: to solve the most complex technical challenges faced by modern defense forces.</p>
-      <p id="yearsPara">Over 18 years, this heritage has evolved into a comprehensive ecosystem of expertise, moving from bespoke engineering consultations to the Tier-1 production of mission-critical hardware and software.</p>
+      <p>Since then, this has grown from bespoke engineering consulting into the development, integration and qualification of mission-critical communication hardware and software in the EU.</p>
+      <p>Since 2025, NetGarde UG (haftungsbeschränkt) has carried this work forward.</p>
     </div>
   </div>
 </section>
@@ -185,7 +214,7 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
       <span class="tnum">03</span>
       <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12a9 9 0 0118 0M6 12a6 6 0 0112 0M9 12a3 3 0 016 0"/><circle cx="12" cy="12" r="1"/></svg>
       <h4>Electronic Resilience</h4>
-      <p>Frequency agility and adaptive waveform management that hold a secure signal under active jamming.</p>
+      <p>Frequency agility and adaptive waveform management that keep a secure link in dense RF environments.</p>
     </div>
     <div class="tcard reveal">
       <span class="tnum">04</span>
@@ -205,7 +234,7 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
 
 <footer>
   <span>© <span id="copyYear">2026</span> NetGarde UG. All rights reserved.</span>
-  <span><a href="privacy.html" style="color:var(--muted);">Privacy Policy</a></span>
+  <span><a href="impressum.html" style="color:var(--muted);">Legal Notice</a><a href="privacy.html" style="color:var(--muted);margin-left:22px;">Privacy Policy</a></span>
 </footer>
 
 <script>
@@ -223,16 +252,20 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const translations = {
   "Home":"Startseite","About":"Über uns","Contact":"Kontakt",
   "About NetGarde":"Über NetGarde",
-  "Engineered By Operators,":"Entwickelt Von Einsatzkräften,","For Operators":"Für Einsatzkräfte",
-  "A specialist collective of military engineers and defense veterans, building the communications backbone modern operations depend on":
-    "Ein Kollektiv aus militärischen Ingenieuren und Verteidigungsveteranen, das die Kommunikationsinfrastruktur moderner Einsätze aufbaut",
-  "Our Story":"Unsere Geschichte",
+  "ENGINEERS WITH FIELD EXPERIENCE,":"VON INGENIEUREN MIT EINSATZERFAHRUNG,","FOR THE FIELD":"FÜR DEN EINSATZ",
+  "Engineers and former service members developing, in the EU, the communication backbone modern operations depend on":
+    "Ingenieure und ehemalige Angehörige der Streitkräfte, die in der EU das Kommunikationsrückgrat moderner Einsätze entwickeln",
+  "Our Story":"Unsere Geschichte","SINCE 2008":"SEIT 2008",
   "The foundations of NetGarde were laid in 2008 under the banner of Wolf Engineering":
     "Die Grundlagen von NetGarde wurden 2008 unter dem Namen Wolf Engineering gelegt",
-  "Founded by Eugen Wolf, the firm was conceived as a high-tier engineering collective, consolidating a rare talent pool of military engineers, career defense specialists, and veterans from specialized state services":
-    "Gegründet von Eugen Wolf, wurde die Firma als hochkarätiges Ingenieurkollektiv konzipiert, das militärische Ingenieure, Verteidigungsspezialisten und Veteranen spezialisierter Staatsdienste vereint",
+  "Founded by Eugen Wolf, the firm brought together engineers and defense specialists with hands-on operational experience":
+    "Gegründet von Eugen Wolf, vereinte die Firma Ingenieure und erfahrene Verteidigungsspezialisten mit Einsatzerfahrung",
   "Our team was formed with a singular objective: to solve the most complex technical challenges faced by modern defense forces":
     "Unser Team wurde mit einem klaren Ziel gebildet: die komplexesten technischen Herausforderungen moderner Streitkräfte zu lösen",
+  "Since then, this has grown from bespoke engineering consulting into the development, integration and qualification of mission-critical communication hardware and software in the EU":
+    "Seitdem ist daraus mehr geworden: von individueller Ingenieurberatung bis zur Entwicklung, Integration und Qualifizierung missionskritischer Kommunikations-Hard- und -Software in der EU",
+  "Since 2025, NetGarde UG (haftungsbeschränkt) has carried this work forward":
+    "Seit 2025 führt die NetGarde UG (haftungsbeschränkt) diese Arbeit fort",
   "Core Capabilities":"Kernkompetenzen","What We Bring To The Field":"Was Wir Ins Feld Bringen",
   "Resilient Link Architecture":"Robuste Link-Architektur",
   "Reliable, high-bandwidth transmission of encrypted video and telemetry over extended operational ranges":
@@ -241,13 +274,13 @@ const translations = {
   "Platform-agnostic design ensuring seamless connectivity across fleets, from single units to coordinated formations":
     "Plattformunabhängiges Design für nahtlose Konnektivität — von Einzeleinheiten bis zu koordinierten Formationen",
   "Electronic Resilience":"Elektronische Resilienz",
-  "Frequency agility and adaptive waveform management that hold a secure signal under active jamming":
-    "Frequenzagilität und adaptives Wellenformmanagement für ein sicheres Signal auch unter aktivem Jamming",
+  "Frequency agility and adaptive waveform management that keep a secure link in dense RF environments":
+    "Frequenzagilität und adaptives Wellenformmanagement für eine sichere Verbindung auch in dichten Funkumgebungen",
   "Turnkey Tactical Ecosystem":"Schlüsselfertiges Taktisches Ökosystem",
   "We don't just supply hardware — we deliver the communication backbone that keeps assets synchronized and aware":
     "Wir liefern nicht nur Hardware — wir liefern das Kommunikationsrückgrat, das Ihre Einheiten synchron und lageorientiert hält",
   "Let's Talk About Your Mission":"Sprechen Wir Über Ihre Mission","Get In Touch":"Kontakt Aufnehmen",
-  "All rights reserved":"Alle Rechte vorbehalten","Privacy Policy":"Datenschutzerklärung"
+  "All rights reserved":"Alle Rechte vorbehalten","Privacy Policy":"Datenschutzerklärung","Legal Notice":"Impressum"
 };
 const reverseTranslations = Object.fromEntries(Object.entries(translations).map(([k,v])=>[v,k]));
 function translateText(text, toLang){
@@ -298,6 +331,24 @@ document.querySelectorAll('.lang-switch button').forEach(b=>{
 });
 applyLang(localStorage.getItem('site-lang') || 'en');
 
+</script>
+<div class="nt" id="cookieNote" role="note" hidden>
+  <button class="nt-x" type="button" aria-label="Close">×</button>
+  <p class="nt-en">This website does not set cookies and does not use analytics or tracking tools. Your language choice is stored only in your browser. <a href="privacy.html">Privacy Policy</a></p>
+  <p class="nt-de">Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Ihre Sprachwahl wird nur in Ihrem Browser gespeichert. <a href="privacy.html">Datenschutzerklärung</a></p>
+</div>
+<script>
+(function(){
+  var h=document.getElementById("siteHeader"),b=document.querySelector(".menu-btn");
+  if(h&&b){
+    b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
+    document.addEventListener("click",function(e){if(h.classList.contains("open")&&!h.contains(e.target)){h.classList.remove("open");b.setAttribute("aria-expanded","false");}});
+  }
+  var n=document.getElementById("cookieNote"),x=n&&n.querySelector(".nt-x"),seen=false;
+  try{seen=localStorage.getItem("notice-ok")==="1";}catch(e){}
+  if(n&&!seen){n.hidden=false;}
+  if(x){x.addEventListener("click",function(){n.hidden=true;try{localStorage.setItem("notice-ok","1");}catch(e){}});}
+})();
 </script>
 </body>
 </html>

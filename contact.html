@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>NetGarde UG — Contact</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{
   color-scheme: light only;
@@ -79,6 +81,32 @@ nav>ul>li>a:hover::after, nav>ul>li.active>a::after{width:100%;}
 .contact-note{font-size:11.5px;color:#8b93ab;margin-top:18px;}
 
 footer{padding:30px;display:flex;justify-content:space-between;font-family:var(--font-m);font-size:11px;color:var(--muted);letter-spacing:.06em;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px;}
+
+/* ===== mobile menu (burger) ===== */
+.menu-btn{display:none;width:42px;height:36px;margin-left:10px;padding:0;background:transparent;border:1px solid var(--line);cursor:pointer;color:var(--text);flex-shrink:0;}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .25s,opacity .2s;}
+header.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+header.open .menu-btn span:nth-child(2){opacity:0;}
+header.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+@media(max-width:860px){
+  .menu-btn{display:block;}
+  .lang-switch{margin-left:auto;}
+  header.open nav{display:block;position:absolute;top:100%;left:0;right:0;background:#f2f5fb;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -22px rgba(19,26,43,.35);padding:6px 24px 14px;z-index:-1;}
+  header.open nav ul{flex-direction:column;gap:0;}
+  header.open nav>ul>li>a{padding:15px 6px;border-bottom:1px solid var(--line);}
+  header.open nav>ul>li:last-child>a{border-bottom:0;}
+}
+/* ===== no-cookies notice ===== */
+.nt{position:fixed;left:18px;bottom:18px;z-index:9000;max-width:350px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 40px -18px rgba(19,26,43,.35);padding:16px 40px 16px 18px;font-family:var(--font-b);font-size:12.5px;line-height:1.6;color:var(--text);}
+.nt p{margin:0;}
+.nt a{color:var(--blue);margin-left:2px;}
+.nt-x{position:absolute;top:6px;right:6px;width:28px;height:28px;background:transparent;border:0;cursor:pointer;font-size:18px;line-height:1;color:var(--muted);}
+.nt-x:hover{color:var(--text);}
+html[lang="de"] .nt-en{display:none;}
+html:not([lang="de"]) .nt-de{display:none;}
+.nt[hidden]{display:none;}
+@media(max-width:600px){.nt{left:12px;right:12px;bottom:12px;max-width:none;}}
+html[lang="de"] .page-hero .eyebrow{display:none!important;}
 </style>
 </head>
 <body>
@@ -96,6 +124,7 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
       <button data-lang="en" type="button">EN</button>
       <button data-lang="de" type="button">DE</button>
     </div>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -129,7 +158,7 @@ footer{padding:30px;display:flex;justify-content:space-between;font-family:var(-
 
 <footer>
   <span>© <span id="copyYear">2026</span> NetGarde UG. All rights reserved.</span>
-  <span><a href="privacy.html" style="color:var(--muted);">Privacy Policy</a></span>
+  <span><a href="impressum.html" style="color:var(--muted);">Legal Notice</a><a href="privacy.html" style="color:var(--muted);margin-left:22px;">Privacy Policy</a></span>
 </footer>
 
 <script>
@@ -146,14 +175,14 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 const translations = {
   "Home":"Startseite","About":"Über uns","Contact":"Kontakt",
-  "Get In Touch":"Kontakt Aufnehmen","Let's Talk":"Sprechen Wir",
-  "Reach The Team":"Team Erreichen",
+  "Get In Touch":"Kontakt Aufnehmen","Let's Talk":"Kontakt aufnehmen",
+  "Reach The Team":"Team Kontaktieren",
   "For technical questions, procurement, or partnership inquiries — write to us directly":
     "Bei technischen Fragen, Beschaffung oder Partnerschaftsanfragen — schreiben Sie uns direkt",
   "Email":"E-Mail","Address":"Adresse",
   "Email Us":"E-Mail Senden",
   "We typically respond within 1–2 business days":"Wir antworten in der Regel innerhalb von 1–2 Werktagen",
-  "All rights reserved":"Alle Rechte vorbehalten","Privacy Policy":"Datenschutzerklärung"
+  "All rights reserved":"Alle Rechte vorbehalten","Privacy Policy":"Datenschutzerklärung","Legal Notice":"Impressum"
 };
 const reverseTranslations = Object.fromEntries(Object.entries(translations).map(([k,v])=>[v,k]));
 function translateText(text, toLang){
@@ -192,6 +221,24 @@ document.querySelectorAll('.lang-switch button').forEach(b=>{
 });
 applyLang(localStorage.getItem('site-lang') || 'en');
 
+</script>
+<div class="nt" id="cookieNote" role="note" hidden>
+  <button class="nt-x" type="button" aria-label="Close">×</button>
+  <p class="nt-en">This website does not set cookies and does not use analytics or tracking tools. Your language choice is stored only in your browser. <a href="privacy.html">Privacy Policy</a></p>
+  <p class="nt-de">Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Tools. Ihre Sprachwahl wird nur in Ihrem Browser gespeichert. <a href="privacy.html">Datenschutzerklärung</a></p>
+</div>
+<script>
+(function(){
+  var h=document.getElementById("siteHeader"),b=document.querySelector(".menu-btn");
+  if(h&&b){
+    b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
+    document.addEventListener("click",function(e){if(h.classList.contains("open")&&!h.contains(e.target)){h.classList.remove("open");b.setAttribute("aria-expanded","false");}});
+  }
+  var n=document.getElementById("cookieNote"),x=n&&n.querySelector(".nt-x"),seen=false;
+  try{seen=localStorage.getItem("notice-ok")==="1";}catch(e){}
+  if(n&&!seen){n.hidden=false;}
+  if(x){x.addEventListener("click",function(){n.hidden=true;try{localStorage.setItem("notice-ok","1");}catch(e){}});}
+})();
 </script>
 </body>
 </html>
